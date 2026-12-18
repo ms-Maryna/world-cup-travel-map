@@ -4,6 +4,7 @@ An interactive travel planning application for football fans visiting selected W
 
 Developed as a second-year project for the **Full Stack Development** module at Dundalk Institute of Technology (DkIT).
 
+
 ## Features
 
 ### Destinations
@@ -33,6 +34,19 @@ Convert between EUR and USD, CAD or MXN, and translate English text into Spanish
 - Service Workers and Web App Manifest
 
 The application is designed to run in a web browser and be hosted on GitHub Pages.
+
+## Deployment
+
+The application is hosted on GitHub Pages and deployed
+directly from the main branch of the GitHub repository.
+
+GitHub Pages serves the HTML, CSS, JavaScript and other
+project assets over HTTPS. Users can access the application
+directly through a web browser without installing any software.
+
+### Live Demo
+
+[World Cup Travel Map 2026](https://ms-maryna.github.io/world-cup-travel-map/)
 
 ## API Security
 

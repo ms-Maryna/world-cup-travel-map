@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="losAngeles illustration">
+  <rect width="800" height="500" fill="#e8e1d3"/>
+  <rect x="55" y="55" width="690" height="390" rx="36" fill="#f7f5f0"/>
+  <circle cx="630" cy="135" r="72" fill="#b49455" opacity="0.85"/>
+  <rect x="120" y="285" width="560" height="70" rx="18" fill="#2f2f2f" opacity="0.88"/>
+  <rect x="155" y="180" width="165" height="105" rx="16" fill="#c9c2b3"/>
+  <rect x="350" y="145" width="110" height="140" rx="16" fill="#9b927f"/>
+  <rect x="490" y="205" width="135" height="80" rx="16" fill="#d8cfbe"/>
+  <path d="M155 365 C250 330, 345 400, 450 355 S610 335, 665 370" fill="none" stroke="#b49455" stroke-width="18" stroke-linecap="round"/>
+  <text x="400" y="90" text-anchor="middle" fill="#2f2f2f" font-family="Arial" font-size="40" font-weight="700">World Cup 2026</text>
+  <text x="400" y="420" text-anchor="middle" fill="#6b6256" font-family="Arial" font-size="28">Travel Guide</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "World Cup Travel Map 2026",
+  "short_name": "WC Travel",
+  "description": "A Google Maps focused travel planner for FIFA World Cup 2026 tourists.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#101e21",
+  "theme_color": "#101e21",
+  "icons": [
+    { "src": "images/appIcon.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "images/appIcon.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}

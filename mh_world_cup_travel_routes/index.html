@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101e21">
+    <meta name="description" content="World Cup 2026 Travel Guide for USA, Canada and Mexico">
+
+    <title>World Cup Travel Map 2026</title>
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- App stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== Navigation Bar ========== -->
+    <header class="mh_siteHeader">
+        <a class="mh_brand" href="#mh_homeSection" aria-label="World Cup Travel Map home">
+            <span class="mh_brandIcon" aria-hidden="true">⚽</span>
+            <span>WORLD CUP <small>TRAVEL MAP</small></span>
+        </a>
+        <button id="mh_menuButton" class="mh_menuButton" aria-label="Open navigation" aria-expanded="false">Menu</button>
+        <nav id="mh_mainNav" class="mh_mainNav" aria-label="Main navigation">
+            <a href="#mh_homeSection" aria-current="page">Home</a>
+            <a href="#mh_destinationsSection">Destinations</a>
+            <a href="#mh_mapSection">Map</a>
+            <a href="#mh_routeSection">Route</a>
+            <a href="#mh_toolsSection">Travel tools</a>
+        </nav>
+    </header>
+
+    <!-- ========== Main Content ========== -->
+    <main>
+        <!-- ===== HOME SECTION ===== -->
+        <section id="mh_homeSection" class="mh_screen mh_heroSection">
+            <!-- Hero banner -->
+            <div class="mh_heroText">
+                <p class="mh_heroDate">11 JUN — 19 JUL 2026</p>
+                <h1>World Cup<br><em>Travel Guide 2026</em></h1>
+                <p>Canada, USA and Mexico</p>
+                <a class="mh_primaryButton mh_heroButton" href="#mh_destinationsSection">Explore destinations <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="mh_homeBottom">
+                <div class="mh_homeStats">
+                    <div><strong>3</strong><span>Host countries</span></div>
+                    <div><strong>9</strong><span>Featured cities</span></div>
+                </div>
+                <a href="#mh_mapSection" class="mh_homeMapLink">Open city map <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <!-- ===== DESTINATIONS SECTION ===== -->
+        <section id="mh_destinationsSection" class="mh_screen mh_contentSection mh_destinationsScreen" aria-labelledby="mh_hostTitle" hidden>
+            <div class="mh_pageHeading">
+                <h1 id="mh_hostTitle">Destinations</h1>
+                <p id="mh_cityCount" aria-live="polite">9 host cities</p>
+            </div>
+            <!-- Filter controls -->
+            <form class="mh_filterPanel" id="mh_filterForm" novalidate>
+                <div class="mh_field mh_searchField">
+                    <label class="mh_visuallyHidden" for="mh_searchInput">Search destinations</label>
+                    <span aria-hidden="true">⌕</span>
+                    <input id="mh_searchInput" class="mh_inputField" type="search" placeholder="Search a city or stadium">
+                </div>
+                <div class="mh_field">
+                    <label for="mh_countryFilter">Country</label>
+                    <select id="mh_countryFilter" class="mh_inputField">
+                        <option value="all">All countries</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="USA">USA</option>
+                    </select>
+                </div>
+                <div class="mh_field">
+                    <label for="mh_categoryFilter">Places</label>
+                    <select id="mh_categoryFilter" class="mh_inputField">
+                        <option value="all">All places</option>
+                        <option value="stadium">Stadiums</option>
+                        <option value="restaurant">Restaurants</option>
+                        <option value="hotel">Hotels</option>
+                        <option value="attraction">Attractions</option>
+                    </select>
+                </div>
+                <p id="mh_filterError" class="mh_errorText" aria-live="polite"></p>
+            </form>
+            <!-- City cards added by JavaScript -->
+            <div id="mh_cityCards" class="mh_cardGrid"></div>
+        </section>
+
+        <!-- ===== MAP SECTION ===== -->
+        <section id="mh_mapSection" class="mh_screen mh_contentSection mh_mapScreen" aria-labelledby="mh_mapTitle" hidden>
+            <div class="mh_pageHeading"><h1 id="mh_mapTitle">Map</h1></div>
+            <!-- Map controls and map -->
+            <div class="mh_mapLayout">
+                <aside class="mh_mapPanel mh_panel">
+                    <h2>Map Filters</h2>
+                    <label for="mh_citySelect">Host city</label>
+                    <select id="mh_citySelect" class="mh_inputField"></select>
+                    <!-- Select the categories to search on Google Maps -->
+                    <fieldset class="mh_checkGroup mh_placeFilters">
+                        <legend>Categories</legend>
+                        <label data-category="stadium"><input class="mh_poiCheck" type="checkbox" value="stadium" checked><span>Stadiums</span></label>
+                        <label data-category="restaurant"><input class="mh_poiCheck" type="checkbox" value="restaurant"><span>Restaurants</span></label>
+                        <label data-category="hotel"><input class="mh_poiCheck" type="checkbox" value="hotel"><span>Hotels</span></label>
+                        <label data-category="attraction"><input class="mh_poiCheck" type="checkbox" value="attraction"><span>Attractions</span></label>
+                    </fieldset>
+                    <p id="mh_placeStatus" class="mh_helpText" aria-live="polite"></p>
+                    <p id="mh_mapError" class="mh_errorText" aria-live="polite"></p>
+                </aside>
+                <!-- Google Maps canvas -->
+                <div class="mh_mapBox mh_embeddedMap">
+                    <div id="mh_map" aria-label="Interactive city map"></div>
+                    <p id="mh_mapStatus" class="mh_mapStatus" role="status">Loading Google Maps...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ROUTE PLANNER SECTION ===== -->
+        <section id="mh_routeSection" class="mh_screen mh_contentSection mh_routeScreen" aria-labelledby="mh_routeTitle" hidden>
+            <div class="mh_pageHeading">
+                <h1 id="mh_routeTitle">Route Planner</h1>
+            </div>
+            <div class="mh_routeLayout">
+                <!-- Route controls -->
+                <form id="mh_routeForm" class="mh_routeForm mh_panel" autocomplete="off" novalidate>
+                    <h2>Route Details</h2>
+                    <label for="mh_routeCity">Host city</label>
+                    <select id="mh_routeCity" class="mh_inputField"></select>
+                    <!-- Start and end locations -->
+                    <label for="mh_startInput">From</label>
+                    <input type="text" id="mh_startInput" name="mh_route_start_address" autocomplete="off" class="mh_inputField" placeholder="Enter a starting location">
+
+                    <label for="mh_endInput">To</label>
+                    <input type="text" id="mh_endInput" name="mh_route_end_address" autocomplete="off" class="mh_inputField" placeholder="Enter a destination">
+                    <label for="mh_travelMode">Transport</label>
+                    <select id="mh_travelMode" class="mh_inputField">
+                        <option value="DRIVING">Driving</option>
+                        <option value="TRANSIT">Public transport</option>
+                        <option value="WALKING">Walking</option>
+                    </select>
+                    <!-- Optional stops -->
+                    <fieldset class="mh_checkGroup">
+                        <legend>Stops (optional)</legend>
+                        <div id="mh_waypointList"></div>
+                        <div id="mh_customStops"></div>
+                        <button id="mh_addStop" class="mh_addStopButton" type="button">+ Add Stop</button>
+                    </fieldset>
+                    <div class="mh_routeActions">
+                        <button class="mh_primaryButton" type="submit">Get Directions</button>
+                        <button id="mh_clearRoute" class="mh_secondaryButton" type="button">Clear</button>
+                    </div>
+                    <p id="mh_routeError" class="mh_errorText" aria-live="polite"></p>
+                </form>
+                <!-- Directions panel -->
+                <div class="mh_routeResults">
+                    <!-- Route map canvas -->
+                    <div class="mh_mapBox mh_embeddedMap mh_routeMapBox">
+                        <div id="mh_routeMap" aria-label="Interactive route map"></div>
+                        <p id="mh_routeMapStatus" class="mh_mapStatus" role="status">Loading Google Maps...</p>
+                    </div>
+
+                    <!-- Directions panel -->
+                    <div class="mh_directionsPanel mh_panel">
+                        <div class="mh_panelHeading">
+                            <h2>Directions</h2>
+                            <button id="mh_toggleDirections" class="mh_textButton" type="button" hidden>Hide directions</button>
+                        </div>
+                        <div id="mh_directions">
+                            <p class="mh_routeHint">Select Get Directions to view your route.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TRAVEL TOOLS SECTION ===== -->
+        <section id="mh_toolsSection" class="mh_screen mh_contentSection mh_toolsScreen" aria-labelledby="mh_toolsTitle" hidden>
+            <div class="mh_pageHeading">
+                <h1 id="mh_toolsTitle">Travel Tools</h1>
+            </div>
+            <div class="mh_toolsGrid">
+                <!-- Currency Converter -->
+                <form id="mh_currencyForm" class="mh_toolCard mh_panel" novalidate>
+                    <h2>Currency Converter</h2>
+                    <label for="mh_currencyAmount">Amount</label>
+                    <input id="mh_currencyAmount" class="mh_inputField" type="number" min="0.01" step="any" value="100">
+                    <label for="mh_currencyPair">Convert From / To</label>
+                    <select id="mh_currencyPair" class="mh_inputField">
+                        <option value="EUR-USD">EUR to USD</option>
+                        <option value="EUR-CAD">EUR to CAD</option>
+                        <option value="EUR-MXN">EUR to MXN</option>
+                        <option value="USD-EUR">USD to EUR</option>
+                        <option value="CAD-EUR">CAD to EUR</option>
+                        <option value="MXN-EUR">MXN to EUR</option>
+                    </select>
+                    <button class="mh_primaryButton" type="submit">Convert</button>
+                    <p id="mh_currencyResult" class="mh_resultText" aria-live="polite"></p>
+                    <p id="mh_currencySource" class="mh_toolSource" aria-live="polite"></p>
+                    <p id="mh_currencyError" class="mh_errorText" aria-live="polite"></p>
+                </form>
+                <!-- Text Translator -->
+                <form id="mh_translateForm" class="mh_toolCard mh_panel" novalidate>
+                    <h2>Text Translator</h2>
+                    <label for="mh_translateText">Text to Translate</label>
+                    <textarea id="mh_translateText" class="mh_inputField" rows="3"></textarea>
+                    <label for="mh_translateLanguage">Translate To</label>
+                    <select id="mh_translateLanguage" class="mh_inputField">
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                    </select>
+                    <button class="mh_primaryButton" type="submit">Translate</button>
+                    <p id="mh_translateSource" class="mh_toolSource mh_translateAttribution" aria-live="polite"></p>
+                    <p id="mh_translateResult" class="mh_resultText" aria-live="polite"></p>
+                    <p id="mh_translateError" class="mh_errorText" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== City Detail Modal ========== -->
+    <dialog id="mh_cityDialog" class="mh_cityDialog" aria-labelledby="mh_dialogTitle">
+        <div id="mh_dialogContent"></div>
+        <button id="mh_closeDialog" class="mh_closeDialog" type="button" aria-label="Close city details">×</button>
+    </dialog>
+    <!-- ========== Scripts ========== -->
+    <!-- Local data and app logic -->
+    <script src="data/worldcup-data.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Set the map ID before the Google Maps callback runs -->
+    <script>
+        const mh_googleMapId = "DEMO_MAP_ID"
+        const mh_googleApiKey = "AIzaSyA1RxXdoFLEPpFz6JG-yc4EZinwPqhb_6c"
+    </script>
+
+    <!-- Google Maps — callback triggers mh_loadMap() in app.js -->
+    <script async onerror="mh_mapsLoadFailed()"
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA1RxXdoFLEPpFz6JG-yc4EZinwPqhb_6c&amp;loading=async&amp;callback=mh_loadMap&amp;libraries=marker,places,routes">
+    </script>
+
+</body>
+</html>
